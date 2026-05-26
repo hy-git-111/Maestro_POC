@@ -1,0 +1,24 @@
+appId: com.ebay.kr.gmarket
+name: Search Product
+---
+# 검색 탭을 열고 임의의 상품 검색어로 검색 결과를 확인한다.
+- runScript: ../pages/onboarding.js
+- runScript: ../pages/search.js
+
+- tapOn: ${output.onboarding.bnbSearch}
+
+- extendedWaitUntil:
+    visible: ${output.search.searchField}
+    timeout: 10000
+
+- tapOn: ${output.search.searchField}
+- eraseText
+- inputText: ${output.search.keyword}
+- pressKey: Enter
+
+- extendedWaitUntil:
+    visible: ${output.search.keyword}
+    timeout: 20000
+
+- runFlow:
+    file: close_popups.yaml

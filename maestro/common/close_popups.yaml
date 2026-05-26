@@ -1,0 +1,26 @@
+appId: com.ebay.kr.gmarket
+name: Close Popups
+---
+# 선택적으로 뜨는 Android 팝업을 처리하기 전에 화면 문구/selector를 로드한다.
+- runScript: ../pages/home.js
+- runScript: ../pages/myg.js
+
+# 팝콘은 매번 뜨지 않으므로 조건부로만 탭한다.
+- runFlow:
+    when:
+      visible:
+        id: ${output.home.popcorn}
+    commands:
+      - tapOn: ${output.home.close}
+
+# - runFlow:
+#     when:
+#       visible: ${output.home.permissionAllowWhileUsing}
+#     commands:
+#       - tapOn: ${output.home.permissionAllowWhileUsing}
+
+# - runFlow:
+#     when:
+#       visible: ${output.home.confirm}
+#     commands:
+#       - tapOn: ${output.home.confirm}

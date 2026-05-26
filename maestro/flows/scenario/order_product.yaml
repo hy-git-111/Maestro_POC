@@ -1,0 +1,26 @@
+appId: com.ebay.kr.gmarket
+name: Order Product
+---
+# 구매 시나리오: 메인 홈 > 로그인 > 검색 > 주문 진입.
+- runScript: ../../pages/home.js
+
+- launchApp:
+    clearState: false
+
+- runFlow:
+    file: ../../common/close_permissions.yaml
+
+- extendedWaitUntil:
+    visible: ${output.home.appName}
+    timeout: 20000
+
+- runFlow:
+    file: ../../common/login.yaml
+
+- runFlow:
+    file: ../../common/search_product.yaml
+
+- runFlow:
+    file: ../../common/order_product.yaml
+
+- takeScreenshot: order-product-entry-success

@@ -1,0 +1,23 @@
+appId: com.ebay.kr.gmarket
+name: Login
+---
+# 홈 하단 My 진입점에서 로그인한다.
+- runScript: ../pages/onboarding.js
+- runScript: ../pages/login.js
+
+- tapOn: ${output.onboarding.bnbMy}
+
+- extendedWaitUntil:
+    visible: ${output.login.pageTitle}
+    timeout: 20000
+
+- tapOn: ${output.login.loginIdField}
+- inputText: ${GMARKET_ID}
+
+- tapOn: ${output.login.passwordField}
+- inputText: ${GMARKET_PASSWORD}
+
+- tapOn: ${output.login.loginButton}
+
+- runFlow:
+    file: close_popups.yaml

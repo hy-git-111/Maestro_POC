@@ -1,0 +1,21 @@
+appId: com.ebay.kr.gmarket
+name: Gmarket Launch Sanity
+---
+# 재사용할 화면 문구/selector를 로드한다.
+- runScript: ../../pages/home.js
+
+# 설치된 앱을 실행하되 로컬 상태는 초기화하지 않는다.
+- launchApp:
+    clearState: false
+
+# 선택적으로 뜨는 Android 권한/확인 팝업을 처리한다.
+- runFlow:
+    file: ../../common/close_permissions.yaml
+
+# 첫 화면 진입 assertion. Maestro가 다른 안정 문구를 인식하면 POM 값을 바꾼다.
+- extendedWaitUntil:
+    visible: ${output.home.appName}
+    timeout: 20000
+
+# 기대 화면까지 도달했다는 증빙 스크린샷을 남긴다.
+- takeScreenshot: gmarket-launch-sanity-success

@@ -1,0 +1,13 @@
+.codexignore
+진행 방안.md
+구상안.md
+.gitattributes
+/apk/
+.maestro-local/
+.pytest_cache/
+.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*-success.png

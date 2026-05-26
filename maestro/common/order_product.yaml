@@ -1,0 +1,59 @@
+appId: com.ebay.kr.gmarket
+name: Order Product
+---
+# PDP에 진입해서 주문서 진입점까지 이동한다.
+- runScript: ../pages/srp.js
+- runScript: ../pages/pdp.js
+- runScript: ../pages/order.js
+
+- tapOn:
+    id: ${output.srp.itemName.id}
+    index: ${output.srp.itemName.index}
+
+- runFlow:
+    file: close_popups.yaml
+
+- extendedWaitUntil:
+    visible: ${output.pdp.buyNowButton}
+    timeout: 20000
+
+- tapOn: ${output.pdp.buyNowButton}
+
+- runFlow:
+    file: close_popups.yaml
+
+# 무옵션 상품
+- runFlow:
+    when:
+      visible: ${output.pdp.buyLayerText}
+    commands:
+      - tapOn: ${output.pdp.selectOption}
+
+# 옵션 선택 상품
+- repeat:
+    times: 10
+    while:
+      notVisible: ${output.pdp.buyNowButton}
+    commands:
+      - runFlow:
+          when:
+            visible:
+              id: ${output.pdp.optDropdown.id}
+          commands:
+            - tapOn:
+                text: ${output.pdp.selectOption}
+                enabled: true
+            - tapOn:
+                id: ${output.pdp.option.id}
+                index: ${output.pdp.option.index}
+                enabled: true
+
+- extendedWaitUntil:
+    visible: ${output.pdp.buyNowButton}
+    timeout: 10000
+
+- tapOn: ${output.pdp.buyNowButton}
+
+- extendedWaitUntil:
+    visible: ${output.order.pageTitle}
+    timeout: 20000
