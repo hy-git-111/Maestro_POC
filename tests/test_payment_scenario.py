@@ -18,6 +18,7 @@ def _env_flag(name: str, default: bool) -> bool:
 
 
 def test_order_product() -> None:
+    print("[pytest] 테스트 코드 시작: G마켓 상품 주문 시나리오", flush=True)
     device_id = os.environ.get("DEVICE_ID", "emulator-5554")
     avd_name = os.environ.get("AVD_NAME", DEFAULT_AVD_NAME)
     foreground = _env_flag("AVD_FOREGROUND", True)

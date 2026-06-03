@@ -4,23 +4,14 @@ name: Close Popups
 # 선택적으로 뜨는 Android 팝업을 처리하기 전에 화면 문구/selector를 로드한다.
 - runScript: ../pages/home.js
 - runScript: ../pages/myg.js
+- runScript: ../pages/common.js
 
 # 팝콘은 매번 뜨지 않으므로 조건부로만 탭한다.
 - runFlow:
     when:
       visible:
-        id: ${output.home.popcorn}
+        id: ${output.common.popcorn}
     commands:
-      - tapOn: ${output.home.close}
+      - tapOn: ${output.common.closePopcorn}
 
-# - runFlow:
-#     when:
-#       visible: ${output.home.permissionAllowWhileUsing}
-#     commands:
-#       - tapOn: ${output.home.permissionAllowWhileUsing}
-
-# - runFlow:
-#     when:
-#       visible: ${output.home.confirm}
-#     commands:
-#       - tapOn: ${output.home.confirm}
+- evalScript: ${console.log(MAESTRO_FILENAME + ' 완료')}

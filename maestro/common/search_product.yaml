@@ -4,14 +4,18 @@ name: Search Product
 # 검색 탭을 열고 임의의 상품 검색어로 검색 결과를 확인한다.
 - runScript: ../pages/onboarding.js
 - runScript: ../pages/search.js
+- runScript: ../pages/srp.js
+- runScript: ../pages/pdp.js
 
-- tapOn: ${output.onboarding.bnbSearch}
+- tapOn: ${output.bnb.searchButton}
 
 - extendedWaitUntil:
-    visible: ${output.search.searchField}
+    visible:
+      id: ${output.search.searchField}
     timeout: 10000
 
-- tapOn: ${output.search.searchField}
+- tapOn:
+    id: ${output.search.searchField}
 - eraseText
 - inputText: ${output.search.keyword}
 - pressKey: Enter
@@ -22,3 +26,18 @@ name: Search Product
 
 - runFlow:
     file: close_popups.yaml
+
+- evalScript: ${output.srp.itemName.index = Math.floor(Math.random() * (output.srp.itemName.maxVisibleIndex + 1))}
+- evalScript: "${console.log('SRP > 화면 내 상품 랜덤 선택 index: ' + output.srp.itemName.index)}"
+- tapOn:
+    id: ${output.srp.itemName.id}
+    index: ${output.srp.itemName.index}
+
+- runFlow:
+    file: close_popups.yaml
+
+- extendedWaitUntil:
+    visible: ${output.pdp.buyNowButton}
+    timeout: 20000
+
+- evalScript: ${console.log(MAESTRO_FILENAME + ' 완료')}

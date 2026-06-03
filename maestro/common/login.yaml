@@ -4,20 +4,28 @@ name: Login
 # 홈 하단 My 진입점에서 로그인한다.
 - runScript: ../pages/onboarding.js
 - runScript: ../pages/login.js
+- runScript: ../pages/myg.js
 
-- tapOn: ${output.onboarding.bnbMy}
-
-- extendedWaitUntil:
-    visible: ${output.login.pageTitle}
-    timeout: 20000
-
-- tapOn: ${output.login.loginIdField}
-- inputText: ${GMARKET_ID}
-
-- tapOn: ${output.login.passwordField}
-- inputText: ${GMARKET_PASSWORD}
-
-- tapOn: ${output.login.loginButton}
+- tapOn: ${output.bnb.myG}
 
 - runFlow:
     file: close_popups.yaml
+
+- runFlow:
+    when:
+      visible: ${output.login.pageTitle}
+    commands:
+      - tapOn: ${output.login.loginIdField}
+      - inputText: ${GMARKET_ID}
+      - tapOn: ${output.login.passwordField}
+      - inputText: ${GMARKET_PASSWORD}
+      - tapOn: ${output.login.loginButton}
+
+- extendedWaitUntil:
+    visible: ${output.myG.orderHistory}
+    timeout: 20000
+
+- runFlow:
+    file: close_popups.yaml
+
+- evalScript: ${console.log(MAESTRO_FILENAME + ' 완료')}

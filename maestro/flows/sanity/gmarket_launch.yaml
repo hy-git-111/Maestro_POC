@@ -14,8 +14,10 @@ name: Gmarket Launch Sanity
 
 # 첫 화면 진입 assertion. Maestro가 다른 안정 문구를 인식하면 POM 값을 바꾼다.
 - extendedWaitUntil:
-    visible: ${output.home.appName}
+    visible: ${output.home.welcomeText}
     timeout: 20000
 
 # 기대 화면까지 도달했다는 증빙 스크린샷을 남긴다.
 - takeScreenshot: gmarket-launch-sanity-success
+
+- evalScript: ${console.log(MAESTRO_FILENAME + ' 완료')}

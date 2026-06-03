@@ -1,0 +1,23 @@
+appId: com.ebay.kr.gmarket
+name: Order Scenario
+---
+# 구매 시나리오: 메인 홈 > 로그인 > 검색 > 주문 진입
+
+- launchApp:
+    clearState: false
+
+- runFlow:
+    file: ../../common/close_permissions.yaml
+
+- runFlow:
+    file: ../../common/login.yaml
+
+- runFlow:
+    file: ../../common/search_product.yaml
+
+- runFlow:
+    file: ../../common/order_product.yaml
+
+- takeScreenshot: order-product-entry-success
+
+- evalScript: ${console.log(MAESTRO_FILENAME + ' 완료')}

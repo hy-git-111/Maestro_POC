@@ -2,6 +2,6 @@
 output.srp = {
   itemName: {
     id: "com.ebay.kr.gmarket:id/tvItemName",
-    index: 0
+    maxVisibleIndex: 2
   }
 }

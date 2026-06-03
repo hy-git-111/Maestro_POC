@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import subprocess
 import shutil
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -37,13 +38,20 @@ def run_command(args: list[str], cwd: Path, env: dict[str, str] | None = None) -
     )
     if result.returncode != 0:
         command = " ".join(args)
-        raise RuntimeError(
+        error_message = (
             f"Command failed with exit code {result.returncode}: {command}\n"
             f"stdout:\n{result.stdout}\n"
             f"stderr:\n{result.stderr}"
         )
+        print(f"[error] {_make_console_safe(error_message)}", flush=True)
+        raise RuntimeError(error_message)
 
     return result
+
+
+def _make_console_safe(text: str) -> str:
+    encoding = sys.stdout.encoding or "utf-8"
+    return text.encode(encoding, errors="replace").decode(encoding, errors="replace")
 
 
 def resolve_command_args(args: list[str]) -> list[str]:

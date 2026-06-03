@@ -6,41 +6,31 @@ name: Order Product
 - runScript: ../pages/pdp.js
 - runScript: ../pages/order.js
 
-- tapOn:
-    id: ${output.srp.itemName.id}
-    index: ${output.srp.itemName.index}
 
-- runFlow:
-    file: close_popups.yaml
-
-- extendedWaitUntil:
-    visible: ${output.pdp.buyNowButton}
-    timeout: 20000
+- evalScript: ${console.log('PDP > 구매하기 버튼 선택')}
 
 - tapOn: ${output.pdp.buyNowButton}
 
 - runFlow:
     file: close_popups.yaml
 
-# 무옵션 상품
-- runFlow:
-    when:
-      visible: ${output.pdp.buyLayerText}
-    commands:
-      - tapOn: ${output.pdp.selectOption}
+# 옵션 상품은 옵션 드롭다운을 모두 선택할 때까지 반복한다.
+# 무옵션 상품은 수량 선택 영역이 바로 노출되므로 반복을 건너뛴다.
+- evalScript: ${console.log('PDP > 구매하기 레이어 > 옵션 선택')}
 
-# 옵션 선택 상품
 - repeat:
-    times: 10
+    times: 5
     while:
-      notVisible: ${output.pdp.buyNowButton}
+      notVisible: ${output.pdp.buyLayerText}
     commands:
       - runFlow:
           when:
             visible:
               id: ${output.pdp.optDropdown.id}
+              text: ${output.pdp.selectOption}
           commands:
             - tapOn:
+                id: ${output.pdp.optDropdown.id}
                 text: ${output.pdp.selectOption}
                 enabled: true
             - tapOn:
@@ -49,11 +39,67 @@ name: Order Product
                 enabled: true
 
 - extendedWaitUntil:
+    visible: ${output.pdp.buyLayerText}
+    timeout: 10000
+
+- evalScript: ${console.log('PDP > 옵션레이어 > 수량 선택')}
+
+- tapOn: ${output.pdp.selectOption}
+
+- extendedWaitUntil:
     visible: ${output.pdp.buyNowButton}
     timeout: 10000
+
+- evalScript: ${console.log('PDP > 옵션레이어 > 주문하기 버튼 선택')}
 
 - tapOn: ${output.pdp.buyNowButton}
 
 - extendedWaitUntil:
     visible: ${output.order.pageTitle}
     timeout: 20000
+
+- runFlow:
+    file: general_payment.yaml
+
+- scrollUntilVisible:
+    element:
+      id: ${output.order.paymentButton}
+    direction: DOWN
+    timeout: 30000
+    speed: 60
+    centerElement: true
+
+- evalScript: ${console.log('주문하기 > 결제 버튼 선택')}
+
+- tapOn:
+    id: ${output.order.paymentButton}
+
+# 배송지 확인 팝업 처리
+- repeat:
+    times: 5
+    while:
+      notVisible: ${output.order.waitingMessage}
+    commands:
+      - runFlow:
+          when:
+            visible: ${output.order.checkAdress}
+          commands:
+            - tapOn: ${output.order.continueOrder}
+      - waitForAnimationToEnd
+
+- extendedWaitUntil:
+    visible: ${output.order.waitingMessage}
+    timeout: 30000
+
+- evalScript: ${console.log('주문완료 . 주문내역 보기 선택')}
+
+- scrollUntilVisible:
+    element: ${output.orderComplete.orderHistoryButton}
+    direction: DOWN
+    timeout: 30000
+    speed: 60
+    centerElement: true
+
+- tapOn: ${output.orderComplete.orderHistoryButton}
+
+- evalScript: ${console.log(MAESTRO_FILENAME + ' 완료')}

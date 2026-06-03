@@ -1,0 +1,37 @@
+appId: com.ebay.kr.gmarket
+name: General Payment
+---
+# 주문서에서 결제수단을 선택한다.
+# 현재는 무통장 입금만 지원하며, 추후 신용카드/간편결제 등을 이 파일에 추가한다.
+- runScript: ../pages/order.js
+
+- scrollUntilVisible:
+    element: ${output.payment.generalPayment}
+    direction: DOWN
+    timeout: 30000
+    speed: 60
+    centerElement: true
+- tapOn: ${output.payment.generalPayment}
+
+- evalScript: "${console.log('주문하기 > 결제수단 선택: 무통장 입금')}"
+- evalScript: ${output.payment.selectedBank = output.payment.bankNames[Math.floor(Math.random() * output.payment.bankNames.length)]}
+- evalScript: "${console.log('선택된 은행: ' + output.payment.selectedBank)}"
+
+- scrollUntilVisible:
+    element: ${output.payment.byBankTransfer}
+    direction: DOWN
+    timeout: 30000
+    speed: 60
+    centerElement: true
+- tapOn: ${output.payment.byBankTransfer}
+
+- scrollUntilVisible:
+    element: ${output.payment.selectedBank}
+    direction: DOWN
+    timeout: 30000
+    speed: 60
+    centerElement: true
+- tapOn: ${output.payment.selectedBank}
+
+- evalScript: ${console.log(MAESTRO_FILENAME + ' 완료')}
+

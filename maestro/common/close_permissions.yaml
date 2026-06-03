@@ -7,18 +7,24 @@ name: Close Permission Popups
 # 권한 팝업은 매번 뜨지 않으므로 조건부로만 탭한다.
 - runFlow:
     when:
-      visible: ${output.home.permissionAllow}
+      visible: ${output.permission.allow}
     commands:
-      - tapOn: ${output.home.permissionAllow}
+      - tapOn: ${output.permission.allow}
 
 - runFlow:
     when:
-      visible: ${output.home.permissionAllowWhileUsing}
+      visible: ${output.permission.allowWhileUsing}
     commands:
-      - tapOn: ${output.home.permissionAllowWhileUsing}
+      - tapOn: ${output.permission.allowWhileUsing}
 
 - runFlow:
     when:
-      visible: ${output.home.confirm}
+      visible: ${output.permission.confirm}
     commands:
-      - tapOn: ${output.home.confirm}
+      - tapOn: ${output.permission.confirm}
+
+- extendedWaitUntil:
+    visible: ${output.home.welcomeText}
+    timeout: 20000
+
+- evalScript: ${console.log(MAESTRO_FILENAME + ' 완료')}
